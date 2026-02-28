@@ -1,0 +1,304 @@
+.checkout-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 300;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.checkout-modal {
+  background: #111;
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,0.08);
+  width: 100%;
+  max-width: 580px;
+  margin: auto;
+  overflow: hidden;
+  animation: modalUp 0.3s ease;
+}
+
+@keyframes modalUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.checkout-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  position: sticky;
+  top: 0;
+  background: #111;
+  z-index: 1;
+}
+
+.checkout-head h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  color: white;
+  letter-spacing: 1px;
+}
+
+.close-btn {
+  background: rgba(255,255,255,0.08);
+  border: none;
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.close-btn:hover { background: var(--primary); }
+
+.order-summary {
+  background: #1a1a1a;
+  margin: 1.5rem;
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.summary-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #666;
+  margin-bottom: 0.75rem;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #aaa;
+  padding: 0.3rem 0;
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  font-weight: 700;
+  color: white;
+  font-size: 0.95rem;
+}
+
+.summary-total span:last-child {
+  color: var(--accent);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+}
+
+.checkout-form {
+  padding: 0 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.form-section-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-top: 0.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(230, 57, 70, 0.2);
+}
+
+.form-row {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.form-group.flex-2 { flex: 2; }
+.form-group.flex-1 { flex: 1; }
+
+.form-group label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #888;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.form-group input {
+  background: #1a1a1a;
+  border: 1.5px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  color: white;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-group input::placeholder { color: #444; }
+
+.form-group input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.15);
+}
+
+.form-group input.error {
+  border-color: var(--primary);
+  background: rgba(230, 57, 70, 0.05);
+}
+
+.field-error {
+  font-size: 0.74rem;
+  color: var(--primary);
+  margin-top: -2px;
+}
+
+.payment-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.pay-option {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #1a1a1a;
+  border: 1.5px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+  font-size: 0.88rem;
+  color: #aaa;
+  transition: all 0.2s;
+}
+
+.pay-option input[type="radio"] {
+  width: auto;
+  background: none;
+  border: none;
+  accent-color: var(--primary);
+}
+
+.pay-option.selected {
+  border-color: var(--primary);
+  background: rgba(230, 57, 70, 0.1);
+  color: white;
+}
+
+.confirm-btn {
+  background: linear-gradient(135deg, var(--primary), #c1121f);
+  color: white;
+  border: none;
+  padding: 1rem;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s;
+  margin-top: 0.5rem;
+  letter-spacing: 0.5px;
+}
+
+.confirm-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(230, 57, 70, 0.5);
+}
+
+/* Success modal */
+.success-modal {
+  text-align: center;
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.success-icon {
+  font-size: 4rem;
+  animation: bounceIn 0.5s ease;
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.success-modal h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  color: white;
+  letter-spacing: 2px;
+}
+
+.success-modal p {
+  color: #aaa;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.success-modal strong { color: white; }
+
+.success-address {
+  color: #666 !important;
+  font-size: 0.85rem !important;
+}
+
+.success-total {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .checkout-modal { max-width: 100%; }
+  .checkout-overlay { padding: 0.5rem; align-items: flex-start; }
+  .order-summary { margin: 1rem; }
+  .checkout-form { padding: 0 1rem 1rem; }
+  .checkout-head { padding: 1.2rem; }
+  .payment-options { gap: 0.5rem; }
+  .pay-option { font-size: 0.82rem; padding: 0.5rem 0.8rem; }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .form-row { flex-direction: column; }
+  .checkout-overlay { padding: 0; }
+  .checkout-modal { border-radius: 0; min-height: 100vh; }
+  .success-modal { padding: 2rem 1.2rem; }
+  .success-modal h2 { font-size: 1.8rem; }
+  .success-icon { font-size: 3rem; }
+}

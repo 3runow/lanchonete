@@ -1,0 +1,97 @@
+.footer {
+  background: #0a0a0a;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 3rem 2rem 1rem;
+}
+
+.footer-inner {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: 0 auto 2rem;
+}
+
+.footer-brand {
+  flex: 2;
+  min-width: 200px;
+}
+
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.footer-brand p {
+  color: #555;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin-top: 0.6rem;
+}
+
+.footer-info {
+  flex: 1;
+  min-width: 160px;
+}
+
+.footer-info h4 {
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+
+.footer-info p {
+  color: #555;
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  position: relative;
+}
+
+.footer-bottom p {
+  color: #333;
+  font-size: 0.8rem;
+}
+
+.admin-link {
+  color: #222;
+  font-size: 0.72rem;
+  text-decoration: none;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.admin-link:hover { color: #555; }
+
+/* Tablet */
+@media (max-width: 900px) {
+  .footer-inner { gap: 2rem; }
+  .footer-brand { flex: 1 1 100%; }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .footer { padding: 2rem 1.2rem 1rem; }
+  .footer-inner { flex-direction: column; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .footer-brand, .footer-info { min-width: unset; }
+  .footer-bottom { padding-top: 1rem; }
+}
